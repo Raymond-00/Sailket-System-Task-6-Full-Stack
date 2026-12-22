@@ -37,6 +37,34 @@ app.post('/register', async (req, res) => {
     }
 });
 
+app.post('/login', async (req, res) => {
+    const {email, password} = req.body;
+
+    if(!email || !password){
+        return res.status(400).json({error: 'email and password are required'})
+    }
+    try{
+        const [row] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
+        const user = row[0]
+
+        if (!user){
+            return res.status(401).json({error: 'Invalid email or password'})
+        }
+
+        const match = await bcrypt.compare(password, user.password_hash)
+        if (!match){
+            return res.status(401).json({error: 'Invalid email or password'})
+        }
+
+        const token = jwt.sign({id: user.id}, process.env.JWT_SECRET, {expiresIn: '30mins'})
+        res.json({token});
+    }
+    catch (err){
+        console.error(err);
+        res.status(500).json({error: 'Database error'})
+    }
+})
+
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
