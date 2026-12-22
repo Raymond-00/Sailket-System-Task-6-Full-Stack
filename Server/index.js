@@ -10,6 +10,25 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
+function authenticate(req, res, next){
+    const header = req.headers.authorization;
+
+    if (!header || !header.startsWith('Bearer ')) {
+        return res.status(401).json({error: 'Token required'})
+    }
+    const token = header.split(' ')[1];
+
+    try{
+        const payload = jwt.verify(token, process.env.JWT_SECRET);
+        req.userId = payload.id;
+        next();
+    }
+    catch(err){
+        res.status(401).json({error: 'Invalid or expired token'})
+        console.error(err.message)
+    }
+}
+
 app.get('/', (req, res) => {
     res.json({message: 'Portal API is running '});
 })
@@ -58,6 +77,62 @@ app.post('/login', async (req, res) => {
 
         const token = jwt.sign({id: user.id}, process.env.JWT_SECRET, {expiresIn: '30mins'})
         res.json({token});
+    }
+    catch (err){
+        console.error(err);
+        res.status(500).json({error: 'Database error'})
+    }
+})
+
+app.get('/me', authenticate, async (req, res) => {
+    try{
+        const [row] = await pool.query(
+            'SELECT id, name, email, age FROM users WHERE id = ?', [req.userId]
+        );
+        if (row.length === 0){
+            return res.status(404).json({error: 'User not found'})
+        }
+        res.json(row[0]);
+    }
+    catch (err){
+        console.error(err);
+        res.status(500).json({error: 'Database error'})
+    }
+})
+
+app.put('/me', authenticate, async (req, res) => {
+    const {name, age, email} = req.body;
+
+    try{
+        const [result] = await pool.query(
+            'UPDATE users SET name = COALESCE(?, name), email = COALESCE(?, email), age = COALESCE(?, age) WHERE id = ?',
+            [name ?? null, email ?? null, age ?? null, req.userId]
+        );
+        if (result.affectedRows === 0){
+            return res.status(404).json({error: 'User not found'})
+        }
+        const [row] = await pool.query(
+            'SELECT id, name, email, age FROM users WHERE id = ?',
+            [req.userId]
+        );
+        res.json(row[0]);
+    }
+    catch(err){
+        if (err.code === 'ER_DUP_ENTRY'){
+            return res.status(409).json({error: "This email already exists"})
+        }
+        console.error(err);
+        res.status(500).json({error: 'Database error'})
+    }
+})
+
+app.delete('/me', authenticate, async (req, res) => {
+    try {
+        const [result] = await pool.query('DELETE FROM users WHERE id = ?', [req.userId]);
+            if (result.affectedRows === 0){
+                return res.status(404).json({error: 'User not found'})
+            }
+            res.status(204).send();
     }
     catch (err){
         console.error(err);
