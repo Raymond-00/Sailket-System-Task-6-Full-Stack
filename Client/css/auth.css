@@ -1,0 +1,84 @@
+:root{
+    --espresso:#120a07;
+    --cream:#eadfce;
+    --burgundy:#7a1f1f;
+}
+
+body.auth-page{
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 1rem;
+    background: var(--espresso);
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+}
+
+body.auth-page::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(rgba(18, 10, 7, .78), rgba(18, 10, 7, .78)), url("../img/Spider\ Lily.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.auth-card{
+    width: 100%;
+    max-width: 420px;
+    background: rgba(18, 10, 7, .85);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+
+.auth-card h1{
+    text-align: center;
+    font-weight: 300;
+    letter-spacing: .10em;
+    color: var(--cream);
+}
+
+.auth-card .form-label{
+    color: var(--cream);
+}
+
+.auth-card .form-input{
+    background: rgba(234, 223, 206, .25);
+    border: 2px solid rgba(234, 223, 206, .25);
+    border-radius: 5px;
+    color: var(--cream);
+}
+
+.auth-card .form-input:focus{
+    background: rgba(234, 223, 206, .15);
+    border-color: rgb(135, 10, 10);
+    /* box-shadow: 0 0 0 .2rem rgba(137, 7, 7, .35); */
+    outline: none;
+    color: #eadfce;
+}
+
+.btn-brand{
+    background: #7a1f1f;
+    border: 1px solid #7a1f1f;
+    color: #eadfce;
+}
+
+.btn-brand:hover{
+    background: rgb(137, 6, 6);
+    border-color: rgb(137, 6, 6);
+    color: white;
+}
+
+.auth-card a{
+    color: #eadfce;
+    text-underline-offset: 5px;
+}
+
+.auth-card a:hover{
+    color: gray;
+}

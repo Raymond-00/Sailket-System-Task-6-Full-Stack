@@ -1,0 +1,42 @@
+/* Footer */
+.site-footer{
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(234, 223, 206, .15);
+    padding: 2.5rem 1.5rem 1.5rem;
+    font-family: 'Fraunces', serif;
+    text-align: center;
+}
+.site-footer p{
+    margin: 0;
+}
+.footer-inner{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.footer-brand,
+.footer-hours,
+.footer-tagline{
+    flex: 1 1 200px;
+}
+.footer-name{
+    font-size: 1.1rem;
+    letter-spacing: .12em;
+}
+.footer-tagline{
+    font-size: 1.25rem;
+}
+.site-footer .footer-credit{
+    margin-top: 2rem;
+    font-size: .8rem;
+    opacity: .65;
+}
+@media (min-width: 768px){
+    .footer-brand{ text-align: left; }
+    .footer-hours{ text-align: right; }
+}

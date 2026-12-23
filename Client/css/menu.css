@@ -1,0 +1,123 @@
+*{
+    margin: 0;
+}
+
+.menu-page{
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    padding: 7rem 1rem 4rem;
+    font-family: 'Fraunces', serif;
+}
+
+.menu-page::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(18, 10, 7, .72), rgba(18, 10, 7, .72)),
+        url("../img/Spider Lily.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.food h1{
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 300;
+    letter-spacing: .12em;
+    line-height: 1.2;
+    margin-bottom: 2.5rem;
+}
+
+.food h1 span{
+    display: block;
+    font-size: .5em;
+    letter-spacing: .3em;
+}
+
+.sub-cat{
+    margin-bottom: 3rem;
+}
+
+.sub-title{
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    margin-bottom: 1.25rem;
+}
+
+.menu-page .img-container{
+    justify-content: center;
+    margin-left: 0;
+}
+
+.menu-item{
+    width: 250px;
+    margin: 0;
+}
+
+.menu-item figcaption{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding-top: .6rem;
+}
+
+.item-name{
+    font-weight: 500;
+}
+
+.item-price{
+    flex-shrink: 0;
+    background: var(--burgundy);
+    color: var(--cream);
+    padding: .1rem .7rem;
+    border-radius: 999px;
+    font-size: .9rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+
+.menu-item .img-card {
+    position: relative;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(18, 10, 7, 0.8);
+    color: var(--cream);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.25s ease, transform 0.25s ease;
+    z-index: 2;
+}
+
+.favorite-btn:hover {
+    background: var(--burgundy);
+    transform: scale(1.1);
+}
+
+.favorite-btn.active {
+    color: #e85b68;
+}
+
+.favorite-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}

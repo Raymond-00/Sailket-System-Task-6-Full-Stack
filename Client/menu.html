@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The Anteiku menu: coffee, sandwiches and cakes.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=person" />
+    <link rel="icon" href="./img/logo 2.jpg">
+    <link rel="stylesheet" href="./css/layout/navbar.css">
+    <link rel="stylesheet" href="./css/index.css">
+    <link rel="stylesheet" href="./css/menu.css">
+    <link rel="stylesheet" href="./css/layout/footer.css">
+    <script src="./js/Pages/menu.js" defer></script>
+    <script src="./js/component/account.js" defer></script>
+    <title>Menu | Anteiku Cafe</title>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+    <a href="./index.html">
+        <div class="logo">
+            <img src="./img/logo 2(navbar).png" alt="Anteiku logo">
+            <p>Anteiku <br> <span lang="ja">あんていく</span></p>
+        </div>
+    </a>
+
+    <div class="account-menu" id="accountMenu">
+        <button
+            class="account-btn"
+            id="accountBtn"
+            type="button"
+            aria-label="Account"
+            aria-expanded="false"
+            aria-controls="accountDropdown"
+        >
+            <span class="material-symbols-outlined" id="accountAvatar">person</span>
+        </button>
+
+        <div class="account-dropdown" id="accountDropdown" hidden>
+            <div id="loggedOutOptions">
+                <a href="login.html">Log in</a>
+                <a href="signup.html">Create account</a>
+            </div>
+
+            <div id="loggedInOptions" hidden>
+                <a href="profile.html">My Profile</a>
+                <button type="button" id="navLogoutBtn">Log out</button>
+            </div>
+        </div>
+    </div>
+</nav>
+    </header>
+
+    <main class="menu-page">
+        <section class="food">
+            <h1>Menu <span lang="ja">献立</span></h1>
+
+            <!-- DRINKS -->
+<section class="sub-cat">
+    <h3 class="sub-title">Drinks</h3>
+    <div class="img-container">
+
+        <figure class="menu-item" data-item-key="cafe-latte">
+            <div class="img-card">
+                <img src="./img/Cafe Latte.jpg" alt="Café Latte" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Café Latte to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Café Latte</span>
+                <span class="item-price">¥550</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="cafe-mocha">
+            <div class="img-card">
+                <img src="./img/Cafe Mocha.jpg" alt="Café Mocha" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Café Mocha to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Café Mocha</span>
+                <span class="item-price">¥600</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="iced-coffee">
+            <div class="img-card">
+                <img src="./img/Chill Iced Coffe.jpg" alt="Iced Coffee" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Iced Coffee to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Iced Coffee</span>
+                <span class="item-price">¥500</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="house-blend">
+            <div class="img-card">
+                <img src="./img/House Blend Coffee.jpg" alt="House Blend Coffee" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add House Blend to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">House Blend</span>
+                <span class="item-price">¥450</span>
+            </figcaption>
+        </figure>
+
+    </div>
+</section>
+
+<br><br>
+
+<!-- SANDWICHES -->
+<section class="sub-cat">
+    <h3 class="sub-title">Sandwiches</h3>
+    <div class="img-container">
+
+        <figure class="menu-item" data-item-key="katsu-sandwich">
+            <div class="img-card">
+                <img src="./img/Curry Katsu Sandwich With Pickled Cabbage.jpg"
+                    alt="Curry Katsu Sandwich with pickled cabbage" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Katsu Sandwich to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Katsu Sandwich</span>
+                <span class="item-price">¥1,000</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="egg-sandwich">
+            <div class="img-card">
+                <img src="./img/Egg Sandwich.jpg" alt="Egg Sandwich" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Egg Sandwich to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Egg Sandwich</span>
+                <span class="item-price">¥600</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="ham-cheese">
+            <div class="img-card">
+                <img src="./img/Grilled ham and cheese Sandwich.jpg"
+                    alt="Grilled ham and cheese sandwich" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Ham &amp; Cheese to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Ham &amp; Cheese</span>
+                <span class="item-price">¥750</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="bombay-sandwich">
+            <div class="img-card">
+                <img src="./img/Bombay Sandwich with Green Chutney.jpg"
+                    alt="Bombay Sandwich with green chutney" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Bombay Sandwich to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Bombay Sandwich</span>
+                <span class="item-price">¥800</span>
+            </figcaption>
+        </figure>
+
+    </div>
+</section>
+
+<br><br>
+
+<!-- CAKES -->
+<section class="sub-cat">
+    <h3 class="sub-title">Cakes</h3>
+    <div class="img-container">
+
+        <figure class="menu-item" data-item-key="chocolate-cake">
+            <div class="img-card">
+                <img src="./img/Chocolate Cake.jpg" alt="Chocolate Cake" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Chocolate Cake to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Chocolate Cake</span>
+                <span class="item-price">¥650</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="classic-vanilla-cake">
+            <div class="img-card">
+                <img src="./img/Classic Vanilla Cake.jpg"
+                    alt="Classic Vanilla Cake" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Classic Vanilla Cake to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Classic Vanilla Cake</span>
+                <span class="item-price">¥600</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="strawberry-shortcake">
+            <div class="img-card">
+                <img src="./img/Strawberry Shortcake Cake.jpg"
+                    alt="Strawberry Shortcake" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Strawberry Shortcake to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Strawberry Shortcake</span>
+                <span class="item-price">¥700</span>
+            </figcaption>
+        </figure>
+
+        <figure class="menu-item" data-item-key="matcha-layer-cake">
+            <div class="img-card">
+                <img src="./img/Matcha Layer Cake.jpg"
+                    alt="Matcha Layer Cake" loading="lazy">
+                <button type="button" class="favorite-btn"
+                    aria-label="Add Matcha Layer Cake to favourites"
+                    aria-pressed="false">♡</button>
+            </div>
+            <figcaption>
+                <span class="item-name">Matcha Layer Cake</span>
+                <span class="item-price">¥700</span>
+            </figcaption>
+        </figure>
+
+    </div>
+</section>
+        </section>
+    </main>
+    <footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <p class="footer-name">Anteiku <span lang="ja">あんていく</span></p>
+            <p>20th Ward, Tokyo</p>
+        </div>
+        <p class="footer-tagline"><em>Until we meet again.</em></p>
+        <div class="footer-hours">
+            <p>Open daily</p>
+            <p>8:00 am - 20:00 pm</p>
+        </div>
+    </div>
+    <p class="footer-credit"><em>A Fan-made project. Not affiliated with the original series.</em></p>
+</footer>
+</body>
+</html>

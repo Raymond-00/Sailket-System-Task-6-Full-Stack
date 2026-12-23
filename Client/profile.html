@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/auth.css">
+
+    <script src="./js/Pages/profile.js" defer></script>
+
+    <title>My Profile | Anteiku</title>
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-card">
+
+        <h1 id="greeting" class="h3 mb-4">My Profile</h1>
+
+        <div id="message" class="alert d-none" role="alert"></div>
+
+        <!-- Profile information -->
+        <form id="profile-form">
+
+            <fieldset id="fields" disabled>
+
+                <div class="mb-3">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" class="form-input" id="name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-input" id="email">
+                </div>
+
+                <div class="mb-3">
+                    <label for="age" class="form-label">Age</label>
+                    <input type="number" class="form-input" id="age">
+                </div>
+
+            </fieldset>
+
+            <div id="view-actions" class="d-flex gap-2">
+
+                <button id="edit-btn" type="button" class="btn btn-brand w-50">
+                    Edit profile
+                </button>
+
+                <button id="delete-btn" type="button" class="btn btn-outline-danger w-50">
+                    Delete account
+                </button>
+
+            </div>
+
+            <div id="edit-actions" class="d-flex gap-2 d-none">
+
+                <button type="submit" class="btn btn-brand w-50">
+                    Save changes
+                </button>
+
+                <button id="cancel-btn" type="button" class="btn btn-outline-light w-50">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+        <hr class="my-4">
+
+        <!-- Favourites section -->
+        <section id="favorites-section">
+
+            <h2 class="h4 mb-3">My Favourites</h2>
+
+            <p class="text-secondary small">
+                Your favourite items from the Anteiku menu.
+            </p>
+
+            <div id="favorites-message" class="small mb-3">
+                Loading favourites...
+            </div>
+
+            <div id="favorites-list"></div>
+
+            <a href="menu.html" class="btn btn-brand w-100 mt-3">
+                Explore Menu
+            </a>
+
+        </section>
+
+        <hr class="my-4">
+
+        <!-- Logout -->
+        <button id="logout-btn" type="button" class="btn btn-outline-light w-100">
+            Log out
+        </button>
+
+        <p class="text-center mt-3 mb-0">
+            <a href="index.html">Back to Anteiku</a>
+        </p>
+
+    </div>
+
+</body>
+</html>
